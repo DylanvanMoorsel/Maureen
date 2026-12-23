@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voor Maureen</title>
+<meta name="claude:search" content="Een persoonlijke liefdeswebsite gemaakt als kerstverrassing voor een vriendin. Na het uitpakken van een cadeau ontploft vuurwerk in de vorm van een hart boven een donkere skyline, met vallende sneeuw. Bezoekers zien een sterrennacht met een kasteel, een live teller van de tijd samen, aftelklokken naar geplande uitjes, een fotoalbum met polaroids, een muziekhoekje met stemmingskiezer, een gouden pretparkkaartje om af te scheuren, date-kaartjes om te kiezen, een speels rapport, een hoofdstuk over opnieuw samen zijn, redenen-kaartjes en een liefdesbrief in een envelop met een link naar een liedje om erbij te luisteren.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Caveat:wght@500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+/* VOICE: teder, speels, betoverend — een cadeau, geen website.
+   IDEA: een zelfgemaakt cadeau dat opent met een vuurwerkhart.
+   PICTURE: sterrennacht met kasteel op de heuvel, lantaarns en vallende sterren.
+   COLOUR+TYPE: diep bosgroen nacht, roze accent, goudglans; Cinzel Decorative titels, Nunito tekst, Caveat handschrift.
+   LAYOUT: volle banden, één hoofdstuk per band, telefoon eerst. */
+:root{color-scheme:light dark;--bg:light-dark(#fdf4f6,#0f1f1a);--ink:light-dark(#1d2a25,#f6ecef);--soft:light-dark(#5b6b64,#b9c9c1);--card:light-dark(#ffffff,#183229);--pink:#ff6f9f;--pinkd:light-dark(#d23c71,#ff8db3);--gold:#f2c14e;--forest:#0f1f1a;--line:light-dark(#f0d3dc,#2a4a3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Nunito,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,46px)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.kicker{font-family:Caveat,cursive;font-size:26px;color:var(--pinkd);margin:0}
+.lead{max-width:62ch;color:var(--soft)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:10px 22px;font-weight:800}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{background:var(--pink);color:#fff;box-shadow:0 6px 20px #ff6f9f55;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.gift{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 30%,#21463a,#0f1f1a 60%,#070f0c);display:grid;place-items:center;text-align:center;color:#fff;padding:24px;transition:opacity .8s,visibility .8s}
+.gift.gone{opacity:0;visibility:hidden}
+.gift h2{font-size:clamp(26px,5vw,40px);color:#fff}
+.gift p{color:#f3e6ea;margin:0 0 8px}
+.box{position:relative;width:200px;height:170px;margin:46px auto 22px;background:none;border:0;padding:0;border-radius:0;cursor:pointer;animation:wig 2.4s infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.box .b{position:absolute;left:10px;right:10px;bottom:0;height:120px;background:linear-gradient(90deg,transparent 43%,var(--gold) 43% 57%,transparent 57%),linear-gradient(135deg,#ff6f9f,#c8325f);border-radius:8px;box-shadow:inset -18px 0 0 #0002}
+.box .l{position:absolute;left:0;right:0;top:22px;height:36px;background:linear-gradient(90deg,transparent 43%,var(--gold) 43% 57%,transparent 57%),#ff7aa8;border-radius:8px;transition:transform .8s cubic-bezier(.3,1.5,.5,1);z-index:2}
+.box .l::before,.box .l::after{content:"";position:absolute;top:-30px;width:46px;height:34px;border:9px solid var(--gold);border-radius:50% 50% 10% 50%}
+.box .l::before{left:50px;transform:rotate(-20deg)}.box .l::after{right:50px;transform:scaleX(-1) rotate(-20deg)}
+.gift.open .box{animation:none}.gift.open .l{transform:translate(60px,-160px) rotate(35deg)}
+.tag{display:inline-block;background:#fffaf3;color:#2b2320;font-family:Caveat,cursive;font-size:24px;padding:6px 18px;border-radius:6px;transform:rotate(-3deg)}
+</style>
+<div class="gift" id="gift">
+  <div>
+    <p style="font-family:Caveat,cursive;font-size:26px;color:#ffb3cf">Een bonus kerstcadeautje…</p>
+    <h2>Vrolijk kerstfeest, Maureen</h2>
+    <button class="box" id="box" aria-label="Pak je cadeau uit"><span class="l"></span><span class="b"></span></button>
+    <div class="tag">Voor: Maureen · Van: Dylan ♥</div>
+    <p style="margin-top:18px">Tik op het cadeau om het uit te pakken</p>
+  </div>
+</div>
+<div id="snow" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden"></div>
+<style>.flake{position:absolute;top:-12px;color:#fff;text-shadow:0 0 4px #9cc;opacity:.85;animation:snow linear infinite}@keyframes snow{to{transform:translate(var(--dx),105vh) rotate(360deg)}}</style>
+
+<style>
+.hero{position:relative;min-height:100svh;background:radial-gradient(ellipse at 50% 110%,#1d1530 0%,#0b0a14 60%,#050409 100%);color:#fff;display:grid;place-items:end center;text-align:center;overflow:hidden;padding:0 16px 12vh;cursor:pointer}
+#fw{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .txt{position:relative;z-index:2;opacity:0;transform:translateY(14px);transition:opacity 1.4s,transform 1.4s}
+.hero.lit .txt{opacity:1;transform:none}
+.hero h1{font-family:Caveat,cursive;font-size:clamp(64px,14vw,140px);font-weight:600;line-height:.95;margin:0;text-shadow:0 0 28px #ff6f9faa}
+.hero p{font-size:clamp(17px,2.2vw,20px);max-width:34ch;margin:10px auto 6px;color:#f3e6ea}
+.hero .hint{font-size:14px;color:#cdbcc4;margin-top:14px}
+.city{position:absolute;left:0;right:0;bottom:0;height:9vh;min-height:50px;background:#050409;clip-path:polygon(0 70%,6% 70%,6% 40%,11% 40%,11% 60%,17% 60%,17% 25%,21% 25%,21% 55%,28% 55%,28% 45%,34% 45%,34% 65%,41% 65%,41% 30%,44% 30%,44% 20%,47% 20%,47% 50%,55% 50%,55% 62%,61% 62%,61% 35%,67% 35%,67% 58%,74% 58%,74% 42%,80% 42%,80% 66%,86% 66%,86% 30%,90% 30%,90% 55%,95% 55%,95% 45%,100% 45%,100% 100%,0 100%)}
+</style>
+<header class="hero" id="top" aria-label="Vuurwerk in de vorm van een hart">
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <div class="city" aria-hidden="true"></div>
+  <div class="txt">
+    <h1>Maureen</h1>
+    <p>Ik heb iets voor je gemaakt. Zelf, met heel veel liefde. Scroll maar naar beneden.</p>
+    <p class="hint">tik op de lucht voor nog een hart ♥</p>
+  </div>
+</header>
+
+<style>
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 8px;text-align:center;box-shadow:0 8px 24px #ff6f9f18}
+.count b{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:clamp(28px,6vw,56px);color:var(--pinkd);line-height:1.1;font-variant-numeric:tabular-nums}
+.count small{color:var(--soft);font-weight:700}
+.miles{display:flex;flex-wrap:wrap;gap:10px}
+.miles span{background:var(--card);border:1px dashed var(--pink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+</style>
+<section class="band" id="teller"><div class="wrap">
+  <p class="kicker">5 augustus, weet je nog?</p>
+  <h2>Sinds 5 augustus 2026</h2>
+  <p class="lead">Op die dag begon ons verhaal. Sindsdien tikt deze klok, en elke seconde ben ik blij dat jij erin zit.</p>
+  <div class="count" aria-live="off">
+    <div><b id="cd">0</b><small>dagen</small></div>
+    <div><b id="ch">0</b><small>uur</small></div>
+    <div><b id="cm">0</b><small>minuten</small></div>
+    <div><b id="cs">0</b><small>seconden</small></div>
+  </div>
+  <div class="miles" id="miles"></div>
+  <style>
+  .eps{display:grid;gap:16px;margin-top:28px}
+  .ep{border-radius:26px;padding:clamp(20px,3vw,30px);background:linear-gradient(135deg,#7a1d2e,#b8325f 55%,#e0a92e);color:#fff;box-shadow:0 14px 34px #b8325f40;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+  .ep.c3{background:linear-gradient(135deg,#3b2a4f,#7a5a9e 55%,#f2b8c6)}.ep.c1{background:linear-gradient(135deg,#1f3b5c,#3a6ea5 55%,#e0a92e)}.ep.c2{background:linear-gradient(135deg,#1d3d32,#2f6b4f 55%,#f2c14e)}
+  .ep h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;margin:0 0 4px;font-size:clamp(22px,3.6vw,32px);line-height:1.1}
+  .ep p{margin:0;color:#ffe9ef}
+  .ept{display:flex;gap:8px}
+  .ept div{background:#ffffff22;border:1px solid #ffffff44;border-radius:14px;min-width:66px;padding:8px 6px;text-align:center}
+  .ept b{display:block;font-size:clamp(22px,4vw,32px);font-variant-numeric:tabular-nums;line-height:1.1}
+  .ept small{font-size:13px;font-weight:700}
+  @media(max-width:640px){.ep{grid-template-columns:1fr;gap:12px}.ept div{flex:1;min-width:0;padding:8px 2px}}
+  </style>
+  <div class="eps" id="eps"></div>
+</div></section>
+
+<style>
+.album{background:light-dark(#fff,#132a22)}
+.pols{display:flex;gap:clamp(14px,3vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 6px 34px;margin-top:10px}
+.pol{flex:0 0 min(270px,72vw);scroll-snap-align:center;background:#fffdf8;color:#2b2320;padding:12px 12px 16px;border-radius:6px;box-shadow:0 14px 34px #0003;transform:rotate(var(--r));transition:transform .3s;border:0;cursor:zoom-in;text-align:center}
+.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.04)}
+.pol img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:2px}
+.pol span{display:block;font-family:Caveat,cursive;font-size:clamp(20px,5vw,24px);line-height:1.15;margin-top:10px}
+.pol::before{content:"";display:block;width:70px;height:22px;margin:-24px auto 6px;background:#ff8db388;transform:rotate(-3deg)}
+.anav{display:flex;gap:10px;justify-content:center}
+.anav button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:60;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb figure{margin:0;text-align:center;color:#fff}
+.lb img{max-width:92vw;max-height:80vh;border-radius:10px}
+.lb figcaption{font-family:Caveat,cursive;font-size:28px;margin-top:10px}
+</style>
+<section class="band album"><div class="wrap">
+  <p class="kicker">Jij en ik</p>
+  <h2>Ons fotoalbum</h2>
+  <p class="lead">Een paar momenten die ik nooit meer vergeet. Tik op een foto om hem groot te zien.</p>
+  <div class="pols" id="pols">
+    <button class="pol" style="--r:-3deg"><img src="foto/1.jpg" alt="Dylan en Maureen tussen de lichtjes en besneeuwde kerstbomen"><span>Wij, tussen duizend lichtjes</span></button>
+    <button class="pol" style="--r:2.5deg"><img src="foto/2.jpg" alt="Maureen proost met een glas wijn"><span>Proost op ons</span></button>
+    <button class="pol" style="--r:-2deg"><img src="foto/3.jpg" alt="Selfie: Dylan trekt een gek gezicht, Maureen kijkt weg"><span>Ik: poseren.<br>Jij: klaar met mij.</span></button>
+    <button class="pol" style="--r:3deg"><img src="foto/4.jpg" alt="Maureen met een bordje 'buiten werking'"><span>Europa-Park: officieel buiten werking na een dag achtbanen</span></button>
+    <button class="pol" style="--r:-2.5deg"><img src="foto/5.jpg" alt="Maureen lacht in de zon in restaurant Mystique in de Efteling"><span>Mystique in de Efteling: zon, uitzicht en die lach</span></button>
+    <button class="pol" style="--r:2deg"><img src="foto/6.jpg" alt="Maureen geniet van pasta bij Zappa's"><span>Zappa's, onze vaste plek</span></button>
+    <button class="pol" style="--r:-3deg"><img src="foto/7.jpg" alt="Selfie bij Halloween in Toverland, Maureen met rode duivelshoorntjes"><span>Halloween in Toverland, mijn kleine duiveltje</span></button>
+    <button class="pol" style="--r:2.5deg"><img src="foto/8.jpg" alt="Maureen geeft een kusje tijdens het eten voor het Pommelien Thijs-concert"><span>Eerst samen eten, dan meezingen met Pommelien Thijs</span></button>
+    <button class="pol" style="--r:-2deg"><img src="foto/9.jpg" alt="Dylan en Maureen steken allebei hun tong uit"><span>Twee gekken, één team</span></button>
+  </div>
+  <div class="anav"><button id="pv" aria-label="Vorige foto">←</button><button id="nx" aria-label="Volgende foto">→</button></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-label="Foto vergroot"><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure></div>
+
+<style>
+.olivia{background:linear-gradient(160deg,#2a1033,#4b1640 60%,#7a1d4a);color:#fff}
+.olivia .lead{color:#f3d6e4}.olivia .kicker{color:#ffb3cf}
+.ograd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.vinyl{width:min(320px,70vw);aspect-ratio:1;border-radius:50%;margin:0 auto;background:repeating-radial-gradient(circle,#111 0 3px,#1c1c1c 3px 5px);display:grid;place-items:center;box-shadow:0 20px 50px #0008;animation:spin 6s linear infinite}
+.vinyl i{width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a1033 0 8%,var(--pink) 9% 100%);display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.moods button{background:#ffffff1c;color:#fff;border:1px solid #ffffff44}
+.moods button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+.song{background:#ffffff12;border:1px solid #ffffff2a;border-radius:20px;padding:18px 20px;min-height:120px}
+.song b{font-size:24px;display:block}
+@media(max-width:700px){.ograd{grid-template-columns:1fr}}
+</style>
+<section class="band olivia"><div class="wrap ograd">
+  <div>
+    <p class="kicker">Voor in de auto</p>
+    <h2>Het Olivia-hoekje</h2>
+    <p class="lead">Jij zingt haar nummers alsof jij op dat podium staat. Kies hoe je je vandaag voelt, en ik zoek het nummer erbij.</p>
+    <div class="moods" id="moods"></div>
+    <div class="song" id="song"><b>Kies een gevoel ↑</b>En dan draai ik de plaat.</div>
+  </div>
+  <div class="vinyl" aria-hidden="true"><i></i></div>
+</div></section>
+
+<style>
+.ticket{display:flex;max-width:760px;margin:28px auto 0;overflow:clip;overflow-clip-margin:40px;filter:drop-shadow(0 14px 30px #b8325f33)}
+.tmain{flex:1;overflow:hidden;background:linear-gradient(135deg,#ffe8a3,#f2c14e 60%,#e0a92e);color:#3a2a08;border-radius:22px 0 0 22px;padding:26px;position:relative}
+.tmain h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:clamp(22px,3.6vw,32px);margin:0 0 6px;line-height:1.1}
+.tstub{width:150px;background:#ffe8a3;color:#3a2a08;border-left:3px dashed #b88a1e;border-radius:0 22px 22px 0;display:grid;place-items:center;text-align:center;padding:12px;transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .7s}
+.ticket.torn .tstub{transform:translate(40px,60px) rotate(24deg);opacity:0}
+.stamp{position:absolute;right:20px;bottom:18px;border:3px solid #b8325f;color:#b8325f;border-radius:10px;padding:4px 12px;font-weight:800;transform:rotate(-10deg) scale(2);opacity:0;transition:.4s .4s}
+.ticket.torn .stamp{opacity:1;transform:rotate(-10deg) scale(1)}
+@media(max-width:560px){.ticket{flex-direction:column}.tmain{border-radius:22px 22px 0 0}.tstub{width:auto;border-left:0;border-top:3px dashed #b88a1e;border-radius:0 0 22px 22px}}
+</style>
+<section class="band"><div class="wrap" style="text-align:center">
+  <p class="kicker">Kijk onder de boom</p>
+  <h2>Jouw kerstcadeau</h2>
+  <p class="lead" style="margin:0 auto">Onder de boom ligt deze keer een gouden kaartje. Jij wordt daar altijd weer een klein kind van blij, dus daar gaan we samen naartoe. Scheur het strookje af om hem in te wisselen.</p>
+  <div class="ticket" id="ticket">
+    <div class="tmain" style="text-align:left">
+      <h3>Toegangsbewijs: Efteling</h3>
+      <p style="margin:0 0 4px"><b>Voor:</b> Maureen, prinses van Nijmegen</p>
+      <p style="margin:0 0 4px"><b>Met:</b> Dylan (draagt de tas, wacht in elke rij)</p>
+      <p style="margin:0"><b>Geldig:</b> één magische dag samen, jij kiest wanneer</p>
+      <div class="stamp">INGEWISSELD ♥</div>
+    </div>
+    <button class="tstub" id="tear" style="font-weight:800">✂︎<br>Scheur hier</button>
+  </div>
+</div></section>
+
+<style>
+.dates{background:light-dark(#fff0f4,#1a2f27)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;margin-top:24px}
+.dc{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 18px 16px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.dc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.dc .em{font-size:34px;line-height:1}
+.dc h3{margin:0;font-size:19px;line-height:1.25}
+.dc p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
+.dc .tg{font-size:13px;font-weight:800;color:var(--pinkd)}
+.dc button{align-self:flex-start;background:transparent;border:2px solid var(--pink);color:var(--pinkd);padding:8px 16px;font-size:15px}
+.dc.on{border-color:var(--pink);box-shadow:0 10px 28px #ff6f9f44}
+.dc.on button{background:var(--pink);color:#fff}
+.dc.flash{animation:fl2 .9s}
+@keyframes fl2{30%{transform:scale(1.06) rotate(-1deg)}}
+@media(max-width:600px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dc{padding:14px 12px 12px;border-radius:18px;gap:6px}.dc .em{font-size:26px}.dc h3{font-size:16px}.dc p{font-size:13.5px;line-height:1.45}.dc button{padding:6px 12px;font-size:13.5px;min-height:40px}.dc:hover{transform:none}}
+.dtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.dcount{font-weight:800;color:var(--pinkd)}
+</style>
+<section class="band dates"><div class="wrap">
+  <p class="kicker">Wat gaan we doen?</p>
+  <h2>Date-kaartjes</h2>
+  <div class="dtop">
+    <p class="lead" style="margin:0">Twaalf dates, allemaal met mij. Kies er zoveel als je wilt, of laat het lot beslissen. Dylan regelt de rest.</p>
+    <button class="btn" id="rnd">Verras me ✦</button>
+  </div>
+  <p class="dcount" id="dcount" aria-live="polite"></p>
+  <div class="dgrid" id="dgrid"></div>
+</div></section>
+
+<style>
+.kids{background:light-dark(#fff8e7,#14271f)}
+.report{max-width:760px;margin:24px auto 0;background:var(--card);border-radius:18px;border:2px solid var(--line);padding:clamp(18px,3vw,32px);background-image:repeating-linear-gradient(transparent 0 35px,light-dark(#e7eef8,#223d33) 35px 36px)}
+.report h3{font-family:Caveat,cursive;font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0;color:var(--pinkd)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:4px 0;font-size:17px}
+.row b{font-family:Caveat,cursive;font-size:clamp(24px,5vw,30px);text-align:right;color:#2f7d4f;white-space:nowrap}
+.note{font-family:Caveat,cursive;font-size:clamp(21px,4vw,24px);line-height:1.3;margin:16px 0 0;color:var(--soft)}
+.crayon{font-family:Caveat,cursive;font-size:clamp(34px,6vw,52px);color:var(--pinkd)}
+</style>
+<section class="band kids"><div class="wrap">
+  <p class="kicker">Voor de kinderen</p>
+  <h2>Rapport van <span class="crayon">juf Maureen</span></h2>
+  <p class="lead">Kinderen voelen meteen wie het goed met ze meent. Bij jou rennen ze naartoe. Ik snap ze helemaal, want ik doe precies hetzelfde.</p>
+  <div class="report">
+    <h3>Eindrapport · ingevuld door Dylan</h3>
+    <div class="row"><span>Geduld (ook bij de 47e "waarom?")</span><b>10</b></div>
+    <div class="row"><span>Knuffels uitdelen</span><b>10+</b></div>
+    <div class="row"><span>Pleisters plakken met een kusje erop</span><b>10</b></div>
+    <div class="row"><span>Kinderen laten lachen</span><b>10</b></div>
+    <div class="row"><span>Mij laten lachen</span><b>11</b></div>
+    <div class="row"><span>Mooiste glimlach van de klas</span><b>10 ★</b></div>
+    <p class="note">Opmerking: deze leerling is over naar de volgende klas en naar het volgende hoofdstuk, samen met mij. ♥</p>
+  </div>
+</div></section>
+
+<style>
+.reason{max-width:640px;margin:26px auto 18px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px 26px;text-align:center;min-height:170px;display:grid;place-items:center;box-shadow:0 12px 30px #ff6f9f22}
+.reason p{font-size:clamp(20px,3vw,26px);margin:0;font-weight:700;transition:opacity .3s,transform .3s}
+.reason p.out{opacity:0;transform:translateY(8px)}
+.rnum{font-family:Caveat,cursive;color:var(--pinkd);font-size:24px}
+</style>
+<section class="band"><div class="wrap" style="text-align:center">
+  <p class="kicker">Ik kan nog uren doorgaan</p>
+  <h2>Waarom jij</h2>
+  <div class="reason"><div><div class="rnum" id="rnum">Reden 1</div><p id="rtxt">Omdat je lach het mooiste geluid is dat ik ken.</p></div></div>
+  <button class="btn" id="next">Nog een reden ♥</button>
+</div></section>
+
+<style>
+.again{background:linear-gradient(180deg,var(--bg),light-dark(#f3e4ff,#1b1630) 30%,light-dark(#f3e4ff,#1b1630));}
+.agrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.paths{width:100%;max-width:460px;margin:0 auto;display:block}
+.paths .p{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900}
+.again.seen .paths .p{animation:draw 3.2s ease forwards}
+.again.seen .paths .p2{animation-delay:.3s}
+.paths .hrt{opacity:0;transform-origin:230px 300px;transform:scale(.4)}
+.again.seen .paths .hrt{animation:pop .8s 2.8s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1;transform:scale(1)}}
+.steps{display:grid;gap:14px;margin-top:20px}
+.stp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.stp b{display:block;font-family:Caveat,cursive;font-size:26px;color:var(--pinkd);line-height:1.1}
+.stp p{margin:4px 0 0}
+.promise{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.promise li{padding-left:28px;position:relative}.promise li::before{content:"♥";position:absolute;left:4px;color:var(--pink)}
+@media(max-width:760px){.agrid{grid-template-columns:1fr}.paths{max-width:280px;order:-1}}
+@media (prefers-reduced-motion:reduce){.paths .p{stroke-dashoffset:0}.paths .hrt{opacity:1;transform:none}}
+</style>
+<section class="band again" id="again"><div class="wrap agrid">
+  <div>
+    <p class="kicker">Wij, opnieuw</p>
+    <h2>Het tweede begin</h2>
+    <p class="lead">Niet alles loopt in één keer goed. Soms raak je elkaar even kwijt. Wij ook.</p>
+    <div class="steps">
+      <div class="stp"><b>Wat er was</b><p>We zijn uit elkaar gegaan, en dat was een moeilijke tijd. Voor jou en voor mij. Ik heb je in die tijd meer gemist dan ik ooit had gedacht.</p></div>
+      <div class="stp"><b>Wat ik heb geleerd</b><p>Dat jij niet zomaar iemand bent. Dat sommige mensen bij je horen, ook als het even niet lukt. En dat het de moeite waard is om voor iets moois te vechten.</p></div>
+      <div class="stp"><b>Wat ik je beloof</b>
+        <ul class="promise">
+          <li>Ik praat met je, ook als het lastig is.</li>
+          <li>Ik kies elke dag opnieuw voor jou.</li>
+          <li>Ik laat je nooit meer twijfelen of je belangrijk voor me bent.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-weight:700">Dat we elkaar teruggevonden hebben, maakt dit hoofdstuk voor mij het allermooiste. Een tweede kans is geen herhaling. Het is een nieuw begin, en dit keer weten we allebei hoe waardevol het is.</p>
+  </div>
+  <svg class="paths" viewBox="0 0 460 420" role="img" aria-label="Twee paden die uit elkaar gaan en weer samenkomen in een hart">
+    <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#ff6f9f"/></linearGradient></defs>
+    <circle cx="230" cy="40" r="10" fill="#f2c14e"/>
+    <text x="230" y="22" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="currentColor">samen</text>
+    <path class="p" stroke="url(#pg)" d="M230 40 C230 90 120 110 70 170 S90 260 230 290"/>
+    <path class="p p2" stroke="url(#pg)" d="M230 40 C230 90 340 110 390 170 S370 260 230 290"/>
+    <text x="18" y="170" font-family="Caveat,cursive" font-size="20" fill="currentColor" opacity=".75">even</text>
+    <text x="398" y="170" font-family="Caveat,cursive" font-size="20" fill="currentColor" opacity=".75">apart</text>
+    <g class="hrt"><path d="M230 330 l-34 -36 a22 22 0 0 1 34 -28 a22 22 0 0 1 34 28z" fill="#ff6f9f"/>
+    <text x="230" y="380" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="currentColor">weer samen, voor altijd</text></g>
+  </svg>
+</div></section>
+
+<style>
+.letterband{background:radial-gradient(ellipse at 50% 0%,#21463a,#0f1f1a 70%);color:#fff;text-align:center}
+.letterband .kicker{color:#ffb3cf}
+.env{position:relative;width:min(420px,88vw);aspect-ratio:3/2;margin:30px auto 0;background:#f7d9e3;border-radius:10px;cursor:pointer;border:0;padding:0;display:block}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#efc2d2 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,#efc2d2 50%,transparent 50%) right/50% 100% no-repeat;border-radius:10px}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;background:#e8a9c0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:26px;z-index:4;box-shadow:0 4px 10px #0004;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}
+.letter{max-width:620px;margin:-30px auto 0;background:#fffaf3;color:#2b2320;border-radius:16px;padding:0 clamp(20px,4vw,40px);text-align:left;max-height:0;overflow:hidden;transition:max-height 1.2s ease,padding 1.2s;font-size:18px;position:relative;z-index:5}
+.letter.show{max-height:1600px;padding:36px clamp(20px,4vw,40px)}
+.letter .sig{font-family:Caveat,cursive;font-size:34px;color:#d23c71}
+.heart{position:fixed;top:-20px;pointer-events:none;z-index:90;font-size:22px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+footer{background:#0f1f1a;color:#b9c9c1;text-align:center;padding:26px 16px;font-size:15px}
+</style>
+<section class="band letterband"><div class="wrap">
+  <p class="kicker">Als laatste</p>
+  <h2>Een brief voor jou</h2>
+  <style>
+  .ourSong{display:flex;align-items:center;gap:16px;max-width:460px;margin:22px auto 8px;background:#ffffff14;border:1px solid #ffffff30;border-radius:20px;padding:14px 16px;text-align:left}
+  .mini{flex:none;width:64px;height:64px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#222 2px 4px);display:grid;place-items:center;animation:spin 5s linear infinite}
+  .mini i{width:22px;height:22px;border-radius:50%;background:var(--gold);display:block}
+  .ourSong>div:nth-child(2){flex:1}.ourSong b{display:block;font-size:19px}.ourSong small{color:#d9c9cf}
+  .play{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;background:#1db954;color:#06210f;font-weight:800;text-decoration:none}
+  .play:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  @media(max-width:420px){.ourSong{flex-wrap:wrap}.play{margin-left:0;width:100%;justify-content:center}}
+  </style>
+  <p style="color:#f3e6ea;margin-bottom:0">Zet eerst ons nummer aan, en open dan de envelop.</p>
+  <div class="ourSong">
+    <div class="mini" aria-hidden="true"><i></i></div>
+    <div><b>Isn't She Lovely</b><small>Stevie Wonder · want dat ben jij</small></div>
+    <a class="play" href="https://open.spotify.com/search/Isn't%20She%20Lovely%20Stevie%20Wonder" target="_blank" rel="noopener">▶ Speel af</a>
+  </div>
+  <p style="color:#f3e6ea">Tik op de envelop.</p>
+  <button class="env" id="env" aria-label="Open de brief"><span class="flap"></span><span class="seal">♥</span></button>
+  <div class="letter" id="letter">
+    <p>Lieve Maureen,</p>
+    <p>Vier maanden geleden, op 5 augustus, begon er iets waarvan ik toen nog niet wist hoe mooi het zou worden. Nu weet ik het wel. Jij maakt gewone dagen bijzonder: een rondje door Nijmegen, samen hard meezingen met Olivia, of gewoon naast elkaar zitten en niks doen.</p>
+    <p>Ik zie hoe lief je bent voor de kinderen met wie je werkt, hoe je ze laat lachen en hoe veilig ze zich bij jou voelen. Dat zegt alles over wie jij bent. Bij jou voel ik me precies zo.</p>
+    <p>Ik heb deze website zelf voor je gemaakt, omdat een kaartje gewoon te klein was voor alles wat ik wil zeggen. En dit sprookje is nog lang niet uit. Ik kan niet wachten op alle hoofdstukken die nog komen, te beginnen met die dag in de Efteling.</p>
+    <p>We hebben een moeilijke tijd achter de rug, en juist daarom ben ik zo dankbaar dat we weer samen zijn. Jij bent het waard om voor te kiezen, elke dag opnieuw.</p>
+    <p>Dit is onze eerste kerst samen, en ik had me geen mooiere kunnen wensen. Fijne feestdagen, lieverd.</p>
+    <p>Ik hou van je.</p>
+    <p class="sig">Liefs, Dylan</p>
+  </div>
+</div></section>
+<footer>Zelf gecodeerd door Dylan, regel voor regel, voor Maureen ♥<br><span style="font-family:Caveat,cursive;font-size:22px">Nijmegen, kerst 2026</span></footer>
+
+<style>
+/* Plakboek-laag: notitiepapier, post-its, plakband, markeerstift, krabbels */
+:root{--bg:light-dark(#f6f0e4,#1c1916);--ink:light-dark(#29241f,#efe6d8);--soft:light-dark(#5d554b,#c4b8a7);--card:light-dark(#fffdf8,#2a2520);--line:light-dark(#e3d7c3,#3d362e);--pen:light-dark(#2d5ba3,#8fb4ec);--hl:light-dark(#ffd6e3,#6b2c45)}
+body{background-color:var(--bg);background-image:radial-gradient(light-dark(#d8ccb7,#36302a) 1px,transparent 1.3px);background-size:24px 24px}
+.band.album,.band.dates,.band.kids,.band.again,#teller{background:transparent!important}
+h2{font-family:"Caveat Brush",Caveat,cursive!important;font-weight:400!important;font-size:clamp(42px,7vw,66px)!important;line-height:1!important;display:inline-block;padding:0 .12em;background:linear-gradient(transparent 58%,var(--hl) 58% 86%,transparent 86%);transform:rotate(-1.2deg);position:relative;margin-bottom:.45em!important}
+.olivia h2,.letterband h2{background:linear-gradient(transparent 60%,#ff6f9f66 60% 86%,transparent 86%);color:#fff}
+h2::after{content:"";position:absolute;width:42px;height:38px;right:-50px;top:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 54'%3E%3Cpath d='M30 50 C14 38 4 28 5 17 C6 7 17 3 24 9 C27 12 29 15 30 18 C32 12 37 5 45 5 C54 6 57 15 54 24 C51 33 41 42 31 51' fill='none' stroke='%23e0457b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 14 C10 18 11 22 13 25' fill='none' stroke='%23e0457b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(14deg)}
+.band:nth-of-type(even) h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 6 L36 23 L54 24 L40 35 L45 53 L30 42 L15 53 L20 35 L6 24 L24 23 Z' fill='none' stroke='%23d9a21b' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");transform:rotate(-12deg)}
+.kicker{font-family:Caveat,cursive!important;font-weight:600;color:var(--pen)!important;font-size:25px!important;transform:rotate(-2deg);display:block;width:fit-content;margin-bottom:6px!important}
+.kicker::before{content:"↘ "}
+.olivia .kicker,.letterband .kicker{color:#ffc4d8!important}
+.btn{background:#ff6f9f;color:#fff;border:2px solid #29241f;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:4px 4px 0 #29241f;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px) rotate(-1deg);box-shadow:6px 6px 0 #29241f}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #29241f}
+/* teller als scheurkalender */
+.count div{border-radius:4px!important;border:0!important;border-top:12px solid #d94b5f!important;background:var(--card)!important;box-shadow:0 2px 0 var(--line),0 10px 18px -10px #0006!important}
+.count div:nth-child(odd){transform:rotate(-1.5deg)}.count div:nth-child(even){transform:rotate(1.2deg)}
+.count b{font-family:"Caveat Brush",cursive!important;font-weight:400!important;color:var(--ink)!important;font-size:clamp(38px,8vw,70px)!important}
+.miles span{border-radius:3px!important;border:0!important;background:#fff3a8!important;color:#29241f;font-family:Caveat,cursive;font-size:21px!important;font-weight:600!important;box-shadow:0 6px 12px -8px #0007}
+.miles span:nth-child(2){background:#c9f0d9!important;transform:rotate(1deg)}.miles span:nth-child(3){background:#ffd3e2!important;transform:rotate(-1deg)}.miles span:nth-child(4){background:#cfe4ff!important;transform:rotate(.8deg)}
+/* aftelklokken als post-its */
+.eps{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important;gap:26px!important}
+.ep{background:#fff3a8!important;color:#29241f!important;border-radius:2px 2px 26px 2px!important;box-shadow:0 14px 20px -14px #0008!important;grid-template-columns:1fr!important;position:relative}
+.ep.c3{background:#ffd3e2!important}.ep.c1{background:#cfe4ff!important}.ep.c2{background:#c9f0d9!important}
+.ep:nth-child(odd){transform:rotate(-1.4deg)}.ep:nth-child(even){transform:rotate(1.1deg)}
+.ep::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:#ffffff99;box-shadow:0 1px 2px #0002;transform:rotate(-3deg)}
+.ep h3{font-family:"Caveat Brush",cursive!important;font-weight:400!important;font-size:clamp(30px,4.5vw,38px)!important}
+.ep p{color:#4a4238!important}
+.ept div{background:transparent!important;border:0!important;border-right:2px dashed #29241f33!important;border-radius:0!important}.ept div:last-child{border-right:0!important}
+.ept b{font-family:"Caveat Brush",cursive;font-weight:400;font-size:clamp(30px,5vw,40px)!important}
+/* foto's */
+.pol{border-radius:2px}.pols{padding-top:34px}
+/* olivia: platte kleur, geen verloop */
+.olivia{background:#2b1631!important;background-image:radial-gradient(#ffffff10 1px,transparent 1.3px)!important;background-size:24px 24px!important}
+.song,.moods button{border-radius:4px!important}
+/* date-kaartjes als systeemkaartjes */
+.dc{border:0!important;border-radius:3px!important;background:var(--card) repeating-linear-gradient(transparent 0 25px,light-dark(#d5e3f5,#33404f) 25px 26px)!important;background-position:0 44px!important;box-shadow:0 2px 0 var(--line),0 12px 18px -12px #0007!important;padding-left:28px!important}
+.dc::after{content:"";position:absolute;left:16px;top:0;bottom:0;width:2px;background:#f08a9e88}
+.dc:nth-child(3n+1){transform:rotate(-1deg)}.dc:nth-child(3n+2){transform:rotate(.7deg)}.dc:nth-child(3n){transform:rotate(-.4deg)}
+.dc:hover{transform:rotate(0) translateY(-3px)!important}
+.dc .em{font-family:Caveat,cursive;font-size:20px!important;color:var(--pen);font-weight:600}
+.dc .tg{color:var(--soft)!important;font-weight:700}
+.dc h3{font-family:"Caveat Brush",cursive;font-weight:400;font-size:26px!important;line-height:1.05!important}
+.dc button{border:0!important;background:transparent!important;color:var(--ink)!important;font-family:Caveat,cursive;font-size:22px!important;font-weight:600;padding:4px 0!important}
+.dc.on{box-shadow:0 0 0 3px #ff6f9f,0 12px 18px -12px #0007!important}.dc.on button{color:#d23c71!important}
+/* rapport, redenen, tweede begin */
+.report,.reason,.stp{border:0!important;border-radius:3px!important;box-shadow:0 2px 0 var(--line),0 14px 22px -14px #0007!important}
+.report{transform:rotate(-.6deg)}.reason{transform:rotate(.8deg)}
+.stp{position:relative}.stp:nth-child(1){transform:rotate(-.8deg)}.stp:nth-child(2){transform:rotate(.6deg)}.stp:nth-child(3){transform:rotate(-.4deg)}
+.stp::before,.report::before,.reason::before{content:"";position:absolute;top:-11px;left:24px;width:76px;height:22px;background:light-dark(#ffd3e2cc,#ff6f9f66);transform:rotate(-4deg)}
+.reason,.report{position:relative}
+.stp b{font-size:30px!important}
+.again{background:transparent!important}
+.ticket{filter:drop-shadow(0 10px 14px #0004)!important;transform:rotate(-1.2deg)}
+.tmain{background:#ffe98a!important;border-radius:4px 0 0 4px!important;border:2px solid #29241f!important;border-right:0!important}
+.tmain h3{font-family:"Caveat Brush",cursive!important;font-weight:400!important;font-size:clamp(30px,4.5vw,42px)!important}
+.tstub{background:#fff6c4!important;border-radius:0 4px 4px 0!important;border:2px solid #29241f!important;border-left:3px dashed #29241f!important;font-family:Caveat,cursive;font-size:22px}
+@media(max-width:560px){.tmain{border-radius:4px 4px 0 0!important;border-right:2px solid #29241f!important;border-bottom:0!important}.tstub{border-radius:0 0 4px 4px!important;border-left:2px solid #29241f!important;border-top:3px dashed #29241f!important}}
+footer{font-size:16px!important;line-height:1.6}
+@media(max-width:600px){h2::after{width:32px;height:30px;right:-38px}.dc{padding-left:22px!important}.dc::after{left:11px}.dc h3{font-size:21px!important}.dc button{font-size:19px!important}.ep{transform:none!important}.ept b{font-size:30px!important}}
+</style>
+<script>
+{
+
+const start=new Date(2026,7,5,0,0,0);
+const $=id=>document.getElementById(id);
+function addMonths(d,n){const x=new Date(d);x.setMonth(x.getMonth()+n);return x}
+function tick(){const now=new Date();let ms=Math.max(0,now-start);const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);const s=Math.floor((ms-m*6e4)/1e3);$('cd').textContent=d;$('ch').textContent=h;$('cm').textContent=m;$('cs').textContent=s}
+const trips=[
+ {t:'Berendonck Thermen',d:new Date(2027,0,13),c:'c3',txt:'Aftellen tot 13 januari. Warm water, sauna, badjassen en helemaal tot rust komen. Samen.',now:'Vandaag gaan we naar Berendonck Thermen!'},
+ {t:'Amsterdam',d:new Date(2027,0,19),c:'c1',txt:'Aftellen tot 19 januari. Grachten, lichtjes en een hele dag samen in de stad.',now:'Vandaag gaan we naar Amsterdam!'},
+ {t:'Grand Hotel Efteling',d:new Date(2027,8,8),c:'c2',txt:'Aftellen tot 8 september. Slapen waar jij het allerliefst bent.',now:'Vandaag checken we in bij het Grand Hotel!'},
+ {t:'Europa-Park 2.0',d:new Date(2027,10,19),c:'',txt:"Aftellen tot 19 november. Nieuwe achtbanen, nieuwe foto's, zelfde gekke wij.",now:'Het is zover: vandaag gaan we naar Europa-Park!'}
+];
+$('eps').innerHTML=trips.map((t,i)=>`<div class="ep ${t.c}"><div><h3>${t.t}</h3><p id="tx${i}">${t.txt}</p></div><div class="ept"><div><b id="d${i}">0</b><small>dagen</small></div><div><b id="h${i}">0</b><small>uur</small></div><div><b id="m${i}">0</b><small>min</small></div><div><b id="s${i}">0</b><small>sec</small></div></div></div>`).join('');
+function epTick(){const now=new Date();trips.forEach((t,i)=>{let ms=t.d-now;if(ms<=0){['d','h','m','s'].forEach(k=>$(k+i).textContent='0');$('tx'+i).textContent=ms>-864e5?t.now:'Geweest, en het was geweldig ♥';return}const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);$('d'+i).textContent=d;$('h'+i).textContent=h;$('m'+i).textContent=m;$('s'+i).textContent=Math.floor((ms-m*6e4)/1e3)})}
+tick();epTick();setInterval(()=>{tick();epTick()},1000);
+(function(){const now=new Date();let n=0;while(addMonths(start,n+1)<=now)n++;const nxt=addMonths(start,n+1);const days=Math.ceil((nxt-now)/864e5);const year=addMonths(start,12);const yd=Math.ceil((year-now)/864e5);const fmt=d=>d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+$('miles').innerHTML=[`✦ ${n} ${n===1?'maand':'maanden'} samen`,`✦ Over ${days} ${days===1?'dag':'dagen'}: ${n+1} maanden (${fmt(nxt)})`,yd>0?`✦ Nog ${yd} dagen tot ons eerste jaar`:'✦ Meer dan een jaar samen!'].concat((()=>{const k=new Date(2026,11,25),t=new Date();t.setHours(0,0,0,0);const n=Math.round((k-t)/864e5);return n>0?[`🎄 Nog ${n} ${n===1?'nachtje':'nachtjes'} slapen tot onze eerste kerst`]:n===0?['🎄 Vandaag: onze eerste kerst samen!']:['🎄 Onze eerste kerst samen ♥']})()).map(t=>`<span>${t}</span>`).join('')})();
+
+const moods=[
+ ['Verliefd','so american','Het meest verliefde nummer dat ze heeft. Zo voel ik me ook, elke keer als ik naar jou kijk.'],
+ ['Vol energie','good 4 u','Zet hem hard, dans door de kamer. Ik doe mee (slecht, maar met overtuiging).'],
+ ['Zin om te zingen in de auto','drivers license','Raampjes open, volume vol, jij op de hoge noten. Ik rijd.'],
+ ['Feestje!','bad idea right?','Het enige goede idee van vandaag: samen dansen alsof niemand kijkt.'],
+ ['Dromerig','teenage dream','Rustig, mooi en een beetje weemoedig. Kruip maar tegen me aan.'],
+ ['Stoer','vampire','Voor als je je onoverwinnelijk voelt. Dat ben je ook.']
+];
+$('moods').innerHTML=moods.map((m,i)=>`<button aria-pressed="false" data-i="${i}">${m[0]}</button>`).join('');
+$('moods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#moods button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const m=moods[b.dataset.i];$('song').innerHTML=`<b>♪ ${m[1]}</b>${m[2]}`});
+
+$('tear').addEventListener('click',()=>{$('ticket').classList.add('torn');burst(24)});
+
+const reasons=["Omdat je lach het mooiste geluid is dat ik ken.","Omdat je zo lief bent voor kinderen, en die liefde voel ik ook.","Omdat je Olivia-nummers zingt alsof je zelf op het podium staat.","Omdat je ogen gaan stralen bij alles wat met de Efteling te maken heeft.","Omdat ik me thuis voel als ik bij jou ben.","Omdat je me altijd laat lachen, ook op slechte dagen.","Omdat je geduldig bent, ook met mij.","Omdat jij van gewone dagen iets bijzonders maakt.","Omdat je knuffels beter werken dan wat dan ook.","Omdat je jezelf bent, en jezelf is precies goed.","Omdat ik nog steeds blij word als ik je naam op mijn scherm zie.","Omdat je zorgzaam bent voor iedereen om je heen.","Omdat Nijmegen mooier is sinds ik er met jou doorheen loop.","Omdat ik bij jou niet hoef te doen alsof.","Omdat 5 augustus de beste dag van mijn jaar was.","Omdat ik elke dag weer verliefd word, gewoon op dinsdag ook.","Omdat jij mijn favoriete persoon bent.","Omdat een avondje Zappa's met jou nooit gaat vervelen.","Omdat je zelfs met duivelshoorntjes het liefste meisje van Toverland bent.","Omdat je bij Pommelien net zo hard meezingt als bij Olivia.","Omdat ik met jou wil zien wat de volgende hoofdstukken brengen."];
+let ri=0;$('next').addEventListener('click',()=>{ri=(ri+1)%reasons.length;const p=$('rtxt');p.classList.add('out');setTimeout(()=>{p.textContent=reasons[ri];$('rnum').textContent='Reden '+(ri+1)+' van '+reasons.length;p.classList.remove('out')},250);if(ri===0)burst(16)});
+$('rnum').textContent='Reden 1 van '+reasons.length;
+
+function burst(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const set=['♥','✦','💗','✨'];for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent=set[i%set.length];h.style.left=Math.random()*100+'vw';h.style.color=['#ff6f9f','#f2c14e','#ff8db3'][i%3];h.style.animationDuration=(2.5+Math.random()*2.5)+'s';h.style.animationDelay=(Math.random()*.8)+'s';h.style.fontSize=(16+Math.random()*18)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)}}
+
+
+const pols=$('pols'),cards=[...pols.children];let pi=0;
+const go=d=>{pi=Math.max(0,Math.min(cards.length-1,pi+d));cards[pi].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
+$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+cards.forEach(c=>c.addEventListener('click',()=>{const i=c.querySelector('img');$('lbi').src=i.src;$('lbi').alt=i.alt;$('lbc').textContent=c.querySelector('span').innerText.replace(/\n/g,' ');$('lb').classList.add('on')}));
+$('lb').onclick=()=>$('lb').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on');if(e.key==='ArrowLeft'&&document.activeElement.closest&&document.activeElement.closest('#pols'))go(-1);if(e.key==='ArrowRight'&&document.activeElement.closest&&document.activeElement.closest('#pols'))go(1)});
+
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm){const sn=$('snow');for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3?'❄':'•';f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*12)+'px';f.style.setProperty('--dx',(Math.random()*80-40)+'px');f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*18)+'s';sn.appendChild(f)}}
+
+const cv=$('fw'),cx=cv.getContext('2d'),hero=$('top');let W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1),parts=[],rockets=[],run=false;
+function fit(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}fit();addEventListener('resize',fit);
+const cols=['#ff6f9f','#ff8db3','#f2c14e','#ffffff','#ff4d7e'];
+function launch(x,ty,heart){rockets.push({x,y:H+10,ty,vy:-(H-ty)/48,heart})}
+function explode(r){const n=r.heart?260:80,sc=r.heart?Math.min(W*1.25,H*1.1)/500:1,col=r.heart?null:cols[Math.floor(Math.random()*cols.length)];
+ for(let i=0;i<n;i++){let vx,vy;if(r.heart){const t=i/n*Math.PI*2;const k=(i%4===0?.25+Math.random()*.6:1)*sc*.42,t2=i%4===0?Math.random()*Math.PI*2:t;vx=16*Math.sin(t2)**3*k;vy=-(13*Math.cos(t2)-5*Math.cos(2*t2)-2*Math.cos(3*t2)-Math.cos(4*t2))*k}else{const a=Math.random()*Math.PI*2,sp=1+Math.random()*3.2;vx=Math.cos(a)*sp;vy=Math.sin(a)*sp}
+ parts.push({x:r.x,y:r.y,vx,vy,life:1,dec:r.heart?.0075:.014+Math.random()*.01,c:col||(i%5?'#ff6f9f':'#ffd6e4'),drag:r.heart?.955:.97,g:r.heart?.012:.04})}
+ if(r.heart){burstDone()}}
+let firstHeart=true;function burstDone(){if(firstHeart){firstHeart=false;setTimeout(()=>hero.classList.add('lit'),500)}}
+function frame(){cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';cx.lineCap='round';
+ rockets=rockets.filter(r=>{r.y+=r.vy;r.vy*=.985;cx.strokeStyle='#ffe9b0';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(r.x,r.y);cx.lineTo(r.x,r.y-r.vy*4);cx.stroke();if(r.y<=r.ty||r.vy>-1){explode(r);return false}return true});
+ parts=parts.filter(p=>{p.vx*=p.drag;p.vy=p.vy*p.drag+p.g;p.x+=p.vx;p.y+=p.vy;p.life-=p.dec;if(p.life<=0)return false;const a=Math.max(0,p.life);cx.globalAlpha=a;cx.strokeStyle=p.c;cx.lineWidth=2.6;cx.beginPath();cx.moveTo(p.x-p.vx*5,p.y-p.vy*5);cx.lineTo(p.x,p.y);cx.stroke();cx.globalAlpha=a*.25;cx.beginPath();cx.arc(p.x,p.y,6,0,7);cx.fillStyle=p.c;cx.fill();return true});
+ cx.globalAlpha=1;if(Math.random()<.018&&parts.length<500)launch(W*(.1+Math.random()*.8),H*(.15+Math.random()*.3),false);
+ if(run)requestAnimationFrame(frame)}
+function startFw(){if(rm){hero.classList.add('lit');return}if(run)return;run=true;requestAnimationFrame(frame);setTimeout(()=>launch(W/2,H*.3,true),400);setTimeout(()=>launch(W*.22,H*.3,false),1500);setTimeout(()=>launch(W*.78,H*.26,false),1900)}
+hero.addEventListener('click',e=>{if(rm)return;const b=cv.getBoundingClientRect();launch(e.clientX-b.left,Math.max(H*.2,Math.min(e.clientY-b.top,H*.6)),true)});
+const hio=new IntersectionObserver(es=>{if(!es[0].isIntersecting){run=false}else if(!$('gift')||$('gift').classList.contains('gone')){if(!run&&!firstHeart){run=true;requestAnimationFrame(frame)}}});hio.observe(hero);
+document.body.style.overflow='hidden';
+$('box').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('open'))return;g.classList.add('open');burst(50);setTimeout(()=>{g.classList.add('gone');document.body.style.overflow='';startFw()},rm?0:1300)});
+
+const dates=[
+ ['🎄','Winter Efteling','Warme chocolademelk, lichtjes overal en samen in de Droomvlucht. Kerst zoals het hoort.','Sprookjesachtig'],
+ ['🍝',"Zappa's, maar dan anders","Onze vaste plek, maar deze keer kies ik jouw gerecht en jij het mijne. Geen weg terug.",'Vertrouwd'],
+ ['🎤','Olivia-karaoke thuis','Microfoon (of haarborstel), lichten uit, alle hits van Olivia en Pommelien. Ik doe de achtergrondzang.','Luid'],
+ ['🌅','Zonsondergang aan de Waal','Wandelen over de Waalkade, iets lekkers halen en kijken hoe de zon achter de brug zakt.','Nijmegen'],
+ ['🍪','Kerstkoekjes bakken','Samen bakken, versieren met veel te veel glazuur en ze daarna allemaal zelf opeten.','Gezellig'],
+ ['🎢','Achtbaandag Toverland','Deze keer zonder duivelshoorntjes. Of juist wel. Jij mag kiezen welke achtbaan eerst.','Spannend'],
+ ['🎬','Dekenfort-filmavond','Een fort bouwen van dekens en kussens, popcorn erbij, en jij kiest de film. Zonder mopperen van mij.','Knus'],
+ ['⛸️','Schaatsen op de ijsbaan','Hand in hand rondjes draaien. Als ik val, mag je lachen. Als jij valt, vang ik je.','Winters'],
+ ['🧺','Picknick in het park','Zelf broodjes maken, een kleedje mee en een middag niks hoeven. Zodra het weer kan.','Lente'],
+ ['🔐','Escape room','Bewijzen dat we samen elk raadsel oplossen. En ontdekken wie van ons de echte detective is.','Teamwork'],
+ ['📸','Fotodag door de stad','Een dag rondlopen met als doel de mooiste en gekste foto’s ooit. Voor het volgende album.','Creatief'],
+ ['✉️','Brieven-avond','We schrijven elkaar een brief over wat we over een jaar samen willen doen. Openen op 5 augustus 2027.','Lief']
+];
+const KEY='maureen-dates';let picked=[];try{picked=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderDates(){$('dgrid').innerHTML=dates.map((d,i)=>`<article class="dc${picked.includes(i)?' on':''}" data-i="${i}"><span class="em" aria-hidden="true">nr. ${i+1}</span><span class="tg">${esc(d[3])}</span><h3>${esc(d[1])}</h3><p>${esc(d[2])}</p><button data-i="${i}" aria-pressed="${picked.includes(i)}">${picked.includes(i)?'☑ Gekozen!':'☐ Deze wil ik'}</button></article>`).join('');const n=picked.length;$('dcount').textContent=n?`${n} ${n===1?'date':'dates'} gekozen. Dylan, aan de slag!`:'';try{localStorage.setItem(KEY,JSON.stringify(picked))}catch(e){}}
+renderDates();
+$('dgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(picked.includes(i))picked=picked.filter(x=>x!==i);else{picked.push(i);burst(12)}renderDates()});
+$('rnd').addEventListener('click',()=>{const open=dates.map((_,i)=>i).filter(i=>!picked.includes(i));const pool=open.length?open:dates.map((_,i)=>i);const i=pool[Math.floor(Math.random()*pool.length)];if(!picked.includes(i))picked.push(i);renderDates();const c=document.querySelector(`.dc[data-i="${i}"]`);c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');burst(20)});
+const ag=$('again');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){ag.classList.add('seen');io.disconnect()}},{threshold:.25});io.observe(ag)}else ag.classList.add('seen');
+$('env').addEventListener('click',()=>{const e=$('env');if(e.classList.contains('open'))return;e.classList.add('open');setTimeout(()=>$('letter').classList.add('show'),400);burst(40)});
+}
+</script>
+</body>
+</html>
